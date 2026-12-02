@@ -329,8 +329,11 @@ function DeviceModal({
   return (
     <Modal title={title} onClose={onClose}>
       {status === 'starting' && (
-        <div role="status" aria-live="polite" className="busy-line">
-          <Spinner /> Preparing…
+        <div className="stack-tight" role="status" aria-live="polite" aria-busy="true">
+          <span className="sk-block" style={{ height: 14, width: '70%' }} />
+          <span className="sk-block" style={{ height: 14, width: '45%' }} />
+          <span className="sk-block sk-code" />
+          <span className="sr">Preparing…</span>
         </div>
       )}
       {status === 'error' && (

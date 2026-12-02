@@ -206,6 +206,34 @@ export function Skeleton({ rows = 3, label }: { rows?: number; label: string }) 
   );
 }
 
+/** The app shell while the session loads: nav bar, page heading and a few cards. */
+export function ShellSkeleton() {
+  return (
+    <div className="app" role="status" aria-busy="true">
+      <div className="nav-shell wrap" aria-hidden="true">
+        <nav className="bar glass sk-bar">
+          <span className="sk-block sk-logo" />
+          <span className="sk-block" style={{ height: 14, width: 104 }} />
+        </nav>
+      </div>
+      <div className="wrap app-main" aria-hidden="true">
+        <div className="page-head">
+          <span className="sk-block" style={{ height: 32, width: 180 }} />
+        </div>
+        <div className="skeleton-list sk-shell-list">
+          {[0, 1, 2].map((i) => (
+            <div key={i} className="card skeleton-card">
+              <span className="sk-block" style={{ height: 16, width: '40%' }} />
+              <span className="sk-block" style={{ height: 12, width: '70%' }} />
+            </div>
+          ))}
+        </div>
+      </div>
+      <span className="sr">Loading</span>
+    </div>
+  );
+}
+
 export function EmptyState({ title, children }: { title: string; children?: ReactNode }) {
   return (
     <div className="empty">

@@ -14,7 +14,10 @@
 }
 .nav-menu-user { margin-top: 2px; padding: var(--s3) var(--s4); border-top: 1px solid var(--hair); color: var(--ink-3); font-size: var(--t-subhead); overflow-wrap: anywhere; }
 .nav-menu-user b { color: var(--ink-2); font-weight: 600; }
-.page-loading { min-height: 100dvh; display: grid; place-items: center; color: var(--ink-3); }
+.sk-bar { gap: var(--s2); padding: 8px 12px; min-height: 56px; }
+.sk-logo { width: 28px; height: 28px; border-radius: 8px; }
+.sk-shell-list { margin-top: var(--s5); }
+.sk-code { height: 66px; margin-top: var(--s2); border-radius: var(--r-glyph); }
 
 /* Page rhythm */
 .page-stack { display: grid; gap: var(--s5); }

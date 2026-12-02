@@ -2,7 +2,7 @@ import { useEffect, type ReactNode } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { SessionProvider, useSession } from './lib/session.tsx';
 import { Layout } from './components/Layout.tsx';
-import { Spinner } from './components/ui.tsx';
+import { ShellSkeleton } from './components/ui.tsx';
 import { Login } from './pages/Login.tsx';
 import { Register } from './pages/Register.tsx';
 import { ForgotPassword } from './pages/ForgotPassword.tsx';
@@ -34,25 +34,16 @@ function RouteAnnouncer() {
   return null;
 }
 
-function FullPageSpinner() {
-  return (
-    <div className="page-loading" role="status">
-      <Spinner />
-      <span className="sr">Loading</span>
-    </div>
-  );
-}
-
 function RequireAuth({ children }: { children: ReactNode }) {
   const { user, loading } = useSession();
-  if (loading) return <FullPageSpinner />;
+  if (loading) return <ShellSkeleton />;
   if (!user) return <Navigate to="/login" replace />;
   return <Layout>{children}</Layout>;
 }
 
 function PublicOnly({ children }: { children: ReactNode }) {
   const { user, loading } = useSession();
-  if (loading) return <FullPageSpinner />;
+  if (loading) return <ShellSkeleton />;
   if (user) return <Navigate to="/syncs" replace />;
   return <>{children}</>;
 }
