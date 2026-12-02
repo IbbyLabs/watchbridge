@@ -1,4 +1,4 @@
-// IbbyLabs kit 1.4.0: status strip. A bucketed, scrubbable bar chart of states over time. No dependencies.
+// IbbyLabs kit 1.4.1: status strip. A bucketed, scrubbable bar chart of states over time. No dependencies.
 
 const SEVERITY = { UNKNOWN: 0, UP: 1, MAINTENANCE: 2, RECOVERING: 3, DEGRADED: 4, DOWN: 5 };
 const STATE_LABELS = { UP: "Up", DOWN: "Down", DEGRADED: "Degraded", RECOVERING: "Recovering", MAINTENANCE: "Maintenance", UNKNOWN: "No data" };

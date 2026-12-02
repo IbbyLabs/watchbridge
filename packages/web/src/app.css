@@ -1,4 +1,4 @@
-/* Watchbridge: app styles on top of the IbbyLabs kit 1.4.0. Kit tokens only, no new colors. */
+/* Watchbridge: app styles on top of the IbbyLabs kit 1.4.1. Kit tokens only, no new colors. */
 
 /* Shell */
 .app { --max: 1040px; min-height: 100dvh; display: flex; flex-direction: column; }
