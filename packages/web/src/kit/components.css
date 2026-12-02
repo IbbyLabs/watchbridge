@@ -359,7 +359,9 @@ footer { margin-top: clamp(var(--s9), 10vh, var(--s10)); padding: var(--s5) 0 ca
 .scrim[hidden], .sheet[hidden] { display: none; }
 .sheet:focus { outline: none; }
 .sheet-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: flex-start; gap: var(--s4); padding: var(--s6) var(--s6) var(--s4); background: var(--surface); border-bottom: 1px solid var(--hair); }
+.sheet-head > div { min-width: 0; }
 .sheet-head h2 { font-size: var(--t-title1); text-wrap: balance; }
+.sheet-head :is(h1, h2, h3) { overflow-wrap: anywhere; }
 .sheet-head p { color: var(--ink-3); font-size: var(--t-subhead); margin-top: var(--s1); font-variant-numeric: tabular-nums; }
 .sheet-head p > span { white-space: nowrap; }
 .sheet-head .icon-btn { margin-left: auto; }
