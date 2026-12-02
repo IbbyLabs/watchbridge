@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../lib/api.ts';
-import { Card } from './ui.tsx';
+import { Notice } from './ui.tsx';
 
 /**
  * Points somebody at the watch-date repair, which otherwise waits on Settings
@@ -50,23 +50,25 @@ export function WatchDatesNotice() {
   };
 
   return (
-    <Card className="mb-6 p-4 text-sm">
-      <p className="text-ink">
+    <Notice
+      tone="info"
+      actions={
+        <>
+          <Link to="/settings">Check my watch dates</Link>
+          <button type="button" onClick={dismiss}>
+            Not now
+          </button>
+        </>
+      }
+    >
+      <p className="notice-lead">
         History we sent to Simkl or MDBList may carry the date it was sent rather than the date
         you watched it.
       </p>
-      <p className="mt-1 text-muted">
-        Syncing again will not put it right — Simkl treats a repeat as nothing to do. There is a
-        one-off repair that can.
+      <p>
+        Syncing again will not put it right, because Simkl treats a repeat as nothing to do. There
+        is a one-off repair that can.
       </p>
-      <div className="mt-3 flex gap-4">
-        <Link className="font-medium text-brand-ink hover:underline" to="/settings">
-          Check my watch dates
-        </Link>
-        <button className="text-muted hover:underline" type="button" onClick={dismiss}>
-          Not now
-        </button>
-      </div>
-    </Card>
+    </Notice>
   );
 }

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { api, ApiError } from '../lib/api.ts';
 import { useSession } from '../lib/session.tsx';
-import { Button, Card, Field, Input } from '../components/ui.tsx';
+import { Button, Field, Input, Notice } from '../components/ui.tsx';
 import { IconLogout, IconTrash } from '../components/icons.tsx';
 import { RepairWatchDates } from '../components/RepairWatchDates.tsx';
 
@@ -19,27 +19,34 @@ export function Settings() {
   };
 
   return (
-    <div>
-      <header className="mb-6">
-        <h1 className="text-xl font-semibold text-ink">Settings</h1>
+    <div className="page-stack">
+      <header className="page-head">
+        <div>
+          <h1>Settings</h1>
+        </div>
       </header>
 
       {emailStatus === '1' && (
-        <p role="status" className="mb-4 rounded-lg bg-success/15 px-3 py-2 text-sm text-success">
-          Email updated.
-        </p>
+        <Notice tone="up" role="status">
+          <p>Email updated.</p>
+        </Notice>
       )}
       {emailStatus === '0' && (
-        <p role="alert" className="mb-4 rounded-lg bg-danger/15 px-3 py-2 text-sm text-danger">
-          That email change link is invalid or expired.
-        </p>
+        <Notice tone="down" role="alert">
+          <p>That email change link is invalid or expired.</p>
+        </Notice>
       )}
 
-      <Card className="divide-y divide-border">
-        <Row label="Email" value={user?.email ?? '—'} />
-        <Row label="Username" value={user?.username ?? '—'} />
-        {user?.isAdmin && <Row label="Role" value="Admin" />}
-      </Card>
+      <section className="panel" aria-labelledby="account-h">
+        <div className="panel-head">
+          <h2 id="account-h">Account</h2>
+        </div>
+        <dl className="kv">
+          <Row label="Email" value={user?.email ?? 'Not set'} />
+          <Row label="Username" value={user?.username ?? 'Not set'} />
+          {user?.isAdmin && <Row label="Role" value="Admin" />}
+        </dl>
+      </section>
 
       <ChangeEmail />
 
@@ -51,7 +58,7 @@ export function Settings() {
 
       <DeleteAccount />
 
-      <div className="mt-8">
+      <div>
         <Button variant="secondary" onClick={logout}>
           <IconLogout /> Sign out
         </Button>
@@ -84,19 +91,29 @@ function ExportData() {
   };
 
   return (
-    <section className="mt-8">
-      <h2 className="mb-3 text-sm font-semibold text-ink">Your data</h2>
-      <Card className="p-5">
-        <p className="text-sm text-muted">
-          Download everything Watchbridge holds for you as one JSON file: your account, what is
-          connected, how your syncs are set up, and what every run did. Provider sign-ins are left
-          out, so the file cannot be used to reach your Trakt or Simkl account.
-        </p>
-        {error && <p role="alert" className="mt-3 text-sm text-danger">{error}</p>}
-        <Button variant="secondary" className="mt-4" loading={busy} onClick={download}>
-          Download my data
-        </Button>
-      </Card>
+    <section className="panel" aria-labelledby="data-h">
+      <div className="panel-head">
+        <h2 id="data-h">Your data</h2>
+      </div>
+      <div className="panel-body">
+        <div className="stack">
+          <p className="muted">
+            Download everything Watchbridge holds for you as one JSON file: your account, what is
+            connected, how your syncs are set up, and what every run did. Provider sign-ins are left
+            out, so the file cannot be used to reach your Trakt or Simkl account.
+          </p>
+          {error && (
+            <Notice tone="down" role="alert">
+              <p>{error}</p>
+            </Notice>
+          )}
+          <div>
+            <Button variant="secondary" loading={busy} onClick={download}>
+              Download my data
+            </Button>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }
@@ -132,10 +149,12 @@ function ChangePassword() {
   };
 
   return (
-    <section className="mt-8">
-      <h2 className="mb-3 text-sm font-semibold text-ink">Change password</h2>
-      <Card className="p-5">
-        <form onSubmit={submit} className="space-y-4">
+    <section className="panel" aria-labelledby="password-h">
+      <div className="panel-head">
+        <h2 id="password-h">Change password</h2>
+      </div>
+      <div className="panel-body">
+        <form onSubmit={submit} className="stack">
           <Field label="Current password">
             <Input
               type="password"
@@ -166,15 +185,17 @@ function ChangePassword() {
             />
           </Field>
           {done && (
-            <p role="status" className="rounded-lg bg-success/15 px-3 py-2 text-sm text-success">
-              Password updated. Other devices have been signed out.
-            </p>
+            <Notice tone="up" role="status">
+              <p>Password updated. Other devices have been signed out.</p>
+            </Notice>
           )}
-          <Button type="submit" loading={loading}>
-            Update password
-          </Button>
+          <div>
+            <Button type="submit" loading={loading}>
+              Update password
+            </Button>
+          </div>
         </form>
-      </Card>
+      </div>
     </section>
   );
 }
@@ -204,14 +225,26 @@ function ChangeEmail() {
   };
 
   return (
-    <section className="mt-8">
-      <h2 className="mb-3 text-sm font-semibold text-ink">Change email</h2>
-      <Card className="p-5">
-        <form onSubmit={submit} className="space-y-4">
+    <section className="panel" aria-labelledby="email-h">
+      <div className="panel-head">
+        <h2 id="email-h">Change email</h2>
+      </div>
+      <div className="panel-body">
+        <form onSubmit={submit} className="stack">
           <Field label="New email">
-            <Input type="email" value={next} onChange={(e) => setNext(e.target.value)} autoComplete="email" required />
+            <Input
+              type="email"
+              value={next}
+              onChange={(e) => setNext(e.target.value)}
+              autoComplete="email"
+              required
+            />
           </Field>
-          <Field label="Current password" hint="Required to change your email." error={error ?? undefined}>
+          <Field
+            label="Current password"
+            hint="Required to change your email."
+            error={error ?? undefined}
+          >
             <Input
               type="password"
               value={password}
@@ -221,15 +254,17 @@ function ChangeEmail() {
             />
           </Field>
           {done && (
-            <p role="status" className="rounded-lg bg-success/15 px-3 py-2 text-sm text-success">
-              Confirmation sent — click the link in that email to finish.
-            </p>
+            <Notice tone="up" role="status">
+              <p>Confirmation sent. Click the link in that email to finish.</p>
+            </Notice>
           )}
-          <Button type="submit" loading={loading}>
-            Change email
-          </Button>
+          <div>
+            <Button type="submit" loading={loading}>
+              Change email
+            </Button>
+          </div>
         </form>
-      </Card>
+      </div>
     </section>
   );
 }
@@ -261,13 +296,15 @@ function DeleteAccount() {
   };
 
   return (
-    <section className="mt-8">
-      <h2 className="mb-3 text-sm font-semibold text-danger">Delete account</h2>
-      <Card className="border-danger/40 p-5">
-        <p className="text-sm text-muted">
-          This permanently removes your account, connections, syncs and history. There is no undo.
-        </p>
-        <form onSubmit={submit} className="mt-4 space-y-4">
+    <section className="panel danger-zone" aria-labelledby="delete-h">
+      <div className="panel-head">
+        <h2 id="delete-h">Delete account</h2>
+      </div>
+      <div className="panel-body">
+        <form onSubmit={submit} className="stack">
+          <p className="muted">
+            This permanently removes your account, connections, syncs and history. There is no undo.
+          </p>
           <Field label="Current password" error={error ?? undefined}>
             <Input
               type="password"
@@ -278,22 +315,29 @@ function DeleteAccount() {
             />
           </Field>
           <Field label="Type DELETE to confirm">
-            <Input value={confirm} onChange={(e) => setConfirm(e.target.value)} autoComplete="off" required />
+            <Input
+              value={confirm}
+              onChange={(e) => setConfirm(e.target.value)}
+              autoComplete="off"
+              required
+            />
           </Field>
-          <Button type="submit" variant="danger" loading={loading}>
-            <IconTrash /> Delete my account
-          </Button>
+          <div>
+            <Button type="submit" variant="danger" loading={loading}>
+              <IconTrash /> Delete my account
+            </Button>
+          </div>
         </form>
-      </Card>
+      </div>
     </section>
   );
 }
 
 function Row({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-center justify-between px-4 py-3">
-      <span className="text-sm text-muted">{label}</span>
-      <span className="text-sm text-ink">{value}</span>
+    <div className="kv-row">
+      <dt>{label}</dt>
+      <dd>{value}</dd>
     </div>
   );
 }

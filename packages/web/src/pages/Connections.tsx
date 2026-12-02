@@ -7,7 +7,7 @@ import {
   type ProviderId,
   type ProviderStatus,
 } from '../lib/types.ts';
-import { Button, Card, Field, Input, Modal, Pill, Spinner } from '../components/ui.tsx';
+import { Button, Card, Field, Input, Modal, Notice, Pill, Skeleton, Spinner } from '../components/ui.tsx';
 import { IconCheck, IconTrash } from '../components/icons.tsx';
 
 const DESCRIPTIONS: Record<ProviderId, string> = {
@@ -60,49 +60,59 @@ export function Connections() {
   };
 
   return (
-    <div>
-      <header className="mb-6">
-        <h1 className="text-xl font-semibold text-ink">Connections</h1>
-        <p className="mt-1 text-sm text-muted">Link the accounts you want to sync between.</p>
+    <div className="page-stack">
+      <header className="page-head">
+        <div>
+          <h1>Connections</h1>
+          <p>Link the accounts you want to sync between.</p>
+        </div>
       </header>
 
       {connectedParam && (
-        <div role="status" className="mb-4 flex items-center justify-between rounded-lg bg-success/15 px-3 py-2 text-sm text-success">
-          <span>Connected {PROVIDER_LABEL[connectedParam as ProviderId] ?? connectedParam}.</span>
-          <button onClick={clearBanner} className="text-xs opacity-80 hover:opacity-100 inline-flex min-h-[24px] min-w-[24px] items-center justify-center rounded px-2 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-bg">
-            Dismiss
-          </button>
-        </div>
+        <Notice
+          tone="up"
+          role="status"
+          actions={
+            <button type="button" onClick={clearBanner}>
+              Dismiss
+            </button>
+          }
+        >
+          <p>Connected {PROVIDER_LABEL[connectedParam as ProviderId] ?? connectedParam}.</p>
+        </Notice>
       )}
       {errorParam && (
-        <div role="alert" className="mb-4 flex items-center justify-between rounded-lg bg-danger/15 px-3 py-2 text-sm text-danger">
-          <span>
+        <Notice
+          tone="down"
+          role="alert"
+          actions={
+            <button type="button" onClick={clearBanner}>
+              Dismiss
+            </button>
+          }
+        >
+          <p>
             Couldn’t connect {PROVIDER_LABEL[errorParam as ProviderId] ?? errorParam}. Please try
             again.
-          </span>
-          <button onClick={clearBanner} className="text-xs opacity-80 hover:opacity-100 inline-flex min-h-[24px] min-w-[24px] items-center justify-center rounded px-2 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-bg">
-            Dismiss
-          </button>
-        </div>
+          </p>
+        </Notice>
       )}
 
       {loading ? (
-        <div className="flex justify-center py-16 text-muted">
-          <Spinner />
-        </div>
+        <Skeleton rows={4} label="Loading connections" />
       ) : (
-        <div className="grid gap-3">
+        <div className="card-list">
           {providers.map(({ provider, configured, redirect }) => {
             const conn = connected(provider);
             return (
-              <Card key={provider} className="flex items-center gap-4 p-4">
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2">
-                    <span className="font-medium text-ink">{PROVIDER_LABEL[provider]}</span>
+              <Card key={provider} className="provider">
+                <div className="provider-text">
+                  <div className="provider-title">
+                    <h2>{PROVIDER_LABEL[provider]}</h2>
                     {conn &&
                       (conn.status === 'active' ? (
                         <Pill tone="success">
-                          <IconCheck className="text-[11px]" /> {conn.label ?? 'Connected'}
+                          <IconCheck /> {conn.label ?? 'Connected'}
                         </Pill>
                       ) : (
                         <Pill tone="danger">Reconnect needed</Pill>
@@ -111,14 +121,14 @@ export function Connections() {
                       <Pill tone="neutral">Not configured</Pill>
                     )}
                   </div>
-                  <p className="mt-0.5 truncate text-sm text-muted">
+                  <p>
                     {conn && conn.status !== 'active'
                       ? `${PROVIDER_LABEL[provider]} is no longer accepting this sign-in. Syncs using it will keep failing until you connect again.`
                       : DESCRIPTIONS[provider]}
                   </p>
                 </div>
                 {conn ? (
-                  <div className="flex items-center gap-2">
+                  <div className="provider-acts">
                     {conn.status !== 'active' && !isKeyProvider(provider) && (
                       <Button
                         variant="secondary"
@@ -136,25 +146,24 @@ export function Connections() {
                     </Button>
                   </div>
                 ) : !isKeyProvider(provider) && redirect ? (
-                  <div className="flex flex-col items-end gap-1">
+                  <div className="provider-acts">
                     <Button variant="secondary" onClick={() => connectRedirect(provider)}>
                       Connect
                     </Button>
-                    <button
-                      onClick={() => setLinking(provider)}
-                      className="text-xs text-faint transition-colors hover:text-muted inline-flex min-h-[24px] min-w-[24px] items-center justify-center rounded px-2 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
-                    >
+                    <button type="button" onClick={() => setLinking(provider)} className="text-btn">
                       Use a code instead
                     </button>
                   </div>
                 ) : (
-                  <Button
-                    variant="secondary"
-                    disabled={!configured}
-                    onClick={() => setLinking(provider)}
-                  >
-                    Connect
-                  </Button>
+                  <div className="provider-acts">
+                    <Button
+                      variant="secondary"
+                      disabled={!configured}
+                      onClick={() => setLinking(provider)}
+                    >
+                      Connect
+                    </Button>
+                  </div>
                 )}
               </Card>
             );
@@ -320,33 +329,28 @@ function DeviceModal({
   return (
     <Modal title={title} onClose={onClose}>
       {status === 'starting' && (
-        <div role="status" aria-live="polite" className="flex items-center gap-2 text-sm text-muted">
+        <div role="status" aria-live="polite" className="busy-line">
           <Spinner /> Preparing…
         </div>
       )}
       {status === 'error' && (
-        <p role="alert" className="text-sm text-danger">Couldn’t link the account. Please try again.</p>
+        <Notice tone="down" role="alert">
+          <p>Couldn’t link the account. Please try again.</p>
+        </Notice>
       )}
       {state && status === 'waiting' && (
-        <div className="space-y-4">
-          <ol className="space-y-2 text-sm text-muted">
+        <div className="stack">
+          <ol className="steps">
             <li>
               1. Open{' '}
-              <a
-                href={state.url}
-                target="_blank"
-                rel="noreferrer"
-                className="font-medium text-brand-ink hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-bg rounded"
-              >
+              <a href={state.url} target="_blank" rel="noreferrer" className="text-link">
                 {state.url.replace('https://', '')}
               </a>
             </li>
             <li>2. Enter this code:</li>
           </ol>
-          <div className="tnum rounded-lg border border-border bg-elevated py-4 text-center font-mono text-2xl font-semibold tracking-[0.25em] text-ink">
-            {state.userCode}
-          </div>
-          <div className="flex items-center gap-2 text-sm text-muted">
+          <div className="device-code tnum">{state.userCode}</div>
+          <div className="busy-line">
             <Spinner /> Waiting for you to authorize…
           </div>
         </div>
@@ -403,7 +407,7 @@ function ApiKeyModal({
 
   return (
     <Modal title={meta.title} onClose={onClose}>
-      <form onSubmit={submit} className="space-y-4">
+      <form onSubmit={submit} className="stack">
         <Field label="API key" hint={meta.hint} error={error ?? undefined}>
           <Input
             value={apiKey}
@@ -412,7 +416,7 @@ function ApiKeyModal({
             autoFocus
           />
         </Field>
-        <div className="flex justify-end gap-2">
+        <div className="btn-row end">
           <Button type="button" variant="ghost" onClick={onClose}>
             Cancel
           </Button>

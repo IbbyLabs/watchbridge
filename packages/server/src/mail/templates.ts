@@ -10,8 +10,7 @@ export interface RenderedEmail {
   text: string;
 }
 
-// Mirrors the app's dark theme tokens (packages/web/tailwind.config.js) so emails
-// read as the same product. Every surface sets an explicit color plus a bgcolor
+// Dark email palette. Every surface sets an explicit color plus a bgcolor
 // attribute, so clients that ignore CSS backgrounds (Outlook) still render dark.
 const BRAND = '#5e6ad2';
 const INK = '#e7e7ea';

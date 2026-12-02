@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { api } from '../lib/api.ts';
-import { Button, Card } from './ui.tsx';
+import { Button, Notice } from './ui.tsx';
 import { roughDuration } from '../lib/duration.ts';
 
 /**
@@ -96,7 +96,7 @@ export function RepairWatchDates() {
         const movedThisChunk = (answer.results ?? []).reduce((n, r) => n + r.counts.repaired, 0);
         if (movedThisChunk === 0) {
           setError(
-            `Stopped after correcting ${corrected}. The last attempt changed nothing and did not say why — ` +
+            `Stopped after correcting ${corrected}. The last attempt changed nothing and did not say why, so ` +
               `nothing further was tried.`,
           );
           break;
@@ -105,8 +105,8 @@ export function RepairWatchDates() {
     } catch {
       setError(
         corrected > 0
-          ? `Stopped after correcting ${corrected}. The rest are untouched — press it again to carry on.`
-          : 'Could not start. Nothing was changed — try again in a moment.',
+          ? `Stopped after correcting ${corrected}. The rest are untouched. Press it again to carry on.`
+          : 'Could not start. Nothing was changed. Try again in a moment.',
       );
     } finally {
       setBusy(false);
@@ -114,39 +114,41 @@ export function RepairWatchDates() {
   };
 
   return (
-    <section className="mt-8">
-      <h2 className="mb-3 text-sm font-semibold text-ink">Watch dates</h2>
-      <Card className="p-5">
-        <p className="text-sm text-muted">
+    <section className="panel" aria-labelledby="watch-dates-h">
+      <div className="panel-head">
+        <h2 id="watch-dates-h">Watch dates</h2>
+      </div>
+      <div className="panel-body stack">
+        <p className="muted">
           History sent to Simkl and MDBList used to arrive dated the day it was imported rather than
           the day you watched it. That is fixed for anything sent from now on. This corrects what was
-          already sent, using our record of what we sent you and when — anything dated outside that
+          already sent, using our record of what we sent you and when. Anything dated outside that
           is left alone, because it is a watch you really had.
         </p>
 
         {error && (
-          <p role="alert" className="mt-3 text-sm text-danger">
-            {error}
-          </p>
+          <Notice tone="down" role="alert">
+            <p>{error}</p>
+          </Notice>
         )}
 
         {checked && (
-          <div className="mt-4 text-sm text-ink">
+          <div className="stack-tight">
             {checked.explanation.map((line) => (
-              <p key={line} className="mt-2 text-muted">
+              <p key={line} className="muted">
                 {line}
               </p>
             ))}
             {toFix > 0 && (
               <>
-                <p className="mt-3">
+                <p>
                   {toFix} {toFix === 1 ? 'date needs' : 'dates need'} correcting. On Simkl this means
                   removing each one and adding it back, because Simkl will not change a date in place.
                 </p>
-                <p className="mt-2 text-muted">
+                <p className="muted">
                   That is {roughDuration(toFix)}. Simkl accepts about one write a second, so the
-                  page works through them in batches and asks again on its own until it is done —
-                  leave the tab open. Stopping partway is safe: the rest are untouched and the next
+                  page works through them in batches and asks again on its own until it is done.
+                  Leave the tab open. Stopping partway is safe: the rest are untouched and the next
                   press carries on.
                 </p>
               </>
@@ -154,21 +156,19 @@ export function RepairWatchDates() {
           </div>
         )}
 
-        {busy && progress > 0 && (
-          <p className="mt-4 text-sm text-muted">{progress} corrected so far…</p>
-        )}
+        {busy && progress > 0 && <p className="muted">{progress} corrected so far…</p>}
 
         {done && (
-          <div className="mt-4 text-sm">
+          <div className="stack-tight">
             {done.explanation.map((line) => (
-              <p key={line} className="mt-2 text-muted">
+              <p key={line} className="muted">
                 {line}
               </p>
             ))}
           </div>
         )}
 
-        <div className="mt-4 flex gap-3">
+        <div className="btn-row">
           <Button variant="secondary" loading={busy} onClick={check}>
             Check my history
           </Button>
@@ -182,7 +182,7 @@ export function RepairWatchDates() {
             </Button>
           )}
         </div>
-      </Card>
+      </div>
     </section>
   );
 }

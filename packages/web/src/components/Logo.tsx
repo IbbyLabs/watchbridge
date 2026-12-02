@@ -4,7 +4,7 @@ import type { ImgHTMLAttributes } from 'react';
  * Watchbridge logomark: a suspension-bridge silhouette on a brand tile, loaded
  * from public/favicon.svg so the header and the favicon are one file.
  */
-export function Logo({ className = 'h-7 w-7', title, ...props }: ImgHTMLAttributes<HTMLImageElement> & { title?: string }) {
+export function Logo({ className = 'app-logo', title, ...props }: ImgHTMLAttributes<HTMLImageElement> & { title?: string }) {
   return (
     <img
       src="/favicon.svg"

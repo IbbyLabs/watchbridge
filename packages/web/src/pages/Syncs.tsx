@@ -17,13 +17,15 @@ import {
 import {
   Button,
   Card,
+  Check,
   EmptyState,
   Field,
   Input,
   Modal,
+  Notice,
   Pill,
   Select,
-  Spinner,
+  Skeleton,
 } from '../components/ui.tsx';
 import {
   IconArrowRight,
@@ -62,13 +64,11 @@ export function Syncs() {
   }, []);
 
   return (
-    <div>
-      <header className="mb-6 flex items-center justify-between gap-4">
+    <div className="page-stack">
+      <header className="page-head">
         <div>
-          <h1 className="text-xl font-semibold text-ink">Syncs</h1>
-          <p className="mt-1 text-sm text-muted">
-            Move watch data between your connected accounts.
-          </p>
+          <h1>Syncs</h1>
+          <p>Move watch data between your connected accounts.</p>
         </div>
         <Button onClick={() => setCreating(true)}>
           <IconPlus /> New sync
@@ -78,15 +78,13 @@ export function Syncs() {
       <WatchDatesNotice />
 
       {loading ? (
-        <div className="flex justify-center py-16 text-muted">
-          <Spinner />
-        </div>
+        <Skeleton rows={3} label="Loading syncs" />
       ) : syncs.length === 0 ? (
         <EmptyState title="No syncs yet">
           Create a sync to keep history and progress in step between Trakt, Simkl and PublicMetaDB.
         </EmptyState>
       ) : (
-        <div className="grid gap-3">
+        <div className="card-list">
           {syncs.map((s) => (
             <SyncCard key={s.id} sync={s} onChange={load} />
           ))}
@@ -143,44 +141,17 @@ function SyncCard({ sync, onChange }: { sync: Sync; onChange: () => void }) {
   };
 
   return (
-    <Card className="p-4">
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-        <span className="font-medium text-ink">{sync.name}</span>
-        <span className="inline-flex items-center gap-1.5 text-sm text-muted">
-          {PROVIDER_LABEL[sync.source]}
-          {sync.direction === 'two_way' ? (
-            <IconArrows className="text-brand-ink" />
-          ) : (
-            <IconArrowRight className="text-brand-ink" />
-          )}
-          {PROVIDER_LABEL[sync.target]}
-        </span>
-        <div className="flex items-center gap-1.5">
-          {sync.dataTypes.map((d) => (
-            <Pill key={d} tone="brand">
-              {d}
-            </Pill>
-          ))}
+    <Card className="sync">
+      <div className="sync-head">
+        <div className="sync-title">
+          <h2>{sync.name}</h2>
+          <span className="sync-route">
+            {PROVIDER_LABEL[sync.source]}
+            {sync.direction === 'two_way' ? <IconArrows /> : <IconArrowRight />}
+            {PROVIDER_LABEL[sync.target]}
+          </span>
         </div>
-        {sync.intervalMinutes && (
-          <Pill tone="neutral">
-            <IconClock className="text-[11px]" /> every {formatInterval(sync.intervalMinutes)}
-            {nextAt !== null && (
-              <span className="text-faint"> · next {formatNextRun(nextAt, now)}</span>
-            )}
-          </Pill>
-        )}
-        {describeFilters(sync.filters) && (
-          <Pill tone="neutral">{describeFilters(sync.filters)}</Pill>
-        )}
-        {sync.dataTypes.includes('ratings') && sync.ratingsAuthority && (
-          <Pill tone="neutral">ratings from {PROVIDER_LABEL[sync.ratingsAuthority]}</Pill>
-        )}
-        {sync.propagateWatchlistRemovals && <Pill tone="neutral">watchlist removals on</Pill>}
-        {sync.propagateHistoryRemovals && <Pill tone="neutral">history removals on</Pill>}
-        {sync.stalled && <Pill tone="danger">Stalled — not running on schedule</Pill>}
-        <LastRunPill sync={sync} now={now} />
-        <div className="ml-auto flex items-center gap-2">
+        <div className="sync-acts">
           <Button variant="ghost" onClick={toggle}>
             {sync.enabled ? 'Enabled' : 'Paused'}
           </Button>
@@ -190,37 +161,55 @@ function SyncCard({ sync, onChange }: { sync: Sync; onChange: () => void }) {
           <Button loading={busy === 'run'} onClick={() => act('run')}>
             Run now
           </Button>
-          <Button variant="danger" onClick={remove} aria-label="Delete sync">
+          <Button variant="danger" className="btn-square" onClick={remove} aria-label="Delete sync">
             <IconTrash />
           </Button>
         </div>
       </div>
+      <div className="tag-row">
+        {sync.dataTypes.map((d) => (
+          <Pill key={d} tone="brand">
+            {d}
+          </Pill>
+        ))}
+        {sync.intervalMinutes && (
+          <Pill tone="neutral">
+            <IconClock /> every {formatInterval(sync.intervalMinutes)}
+            {nextAt !== null && <span className="tag-quiet"> · next {formatNextRun(nextAt, now)}</span>}
+          </Pill>
+        )}
+        {describeFilters(sync.filters) && <Pill tone="neutral">{describeFilters(sync.filters)}</Pill>}
+        {sync.dataTypes.includes('ratings') && sync.ratingsAuthority && (
+          <Pill tone="neutral">ratings from {PROVIDER_LABEL[sync.ratingsAuthority]}</Pill>
+        )}
+        {sync.propagateWatchlistRemovals && <Pill tone="neutral">watchlist removals on</Pill>}
+        {sync.propagateHistoryRemovals && <Pill tone="neutral">history removals on</Pill>}
+        {sync.stalled && <Pill tone="danger">Stalled: not running on schedule</Pill>}
+        <LastRunPill sync={sync} now={now} />
+      </div>
 
       {outcome && <OutcomeView outcome={outcome} />}
 
-      <div className="mt-3 border-t border-border pt-3">
-        <button
-          onClick={loadRuns}
-          className="text-xs font-medium text-muted transition-colors hover:text-ink inline-flex min-h-[24px] min-w-[24px] items-center justify-center rounded px-2 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
-        >
+      <div className="sync-runs">
+        <button type="button" onClick={loadRuns} className="text-btn">
           {runs ? 'Hide run history' : 'Run history'}
         </button>
         {runs && (
-          <div className="mt-2 space-y-1">
+          <ul className="run-list">
             {runs.length === 0 ? (
-              <p className="text-xs text-faint">No runs yet.</p>
+              <li className="quiet">No runs yet.</li>
             ) : (
               runs.map((r) => (
-                <div key={r.id} className="flex items-center gap-2 text-xs text-muted">
+                <li key={r.id}>
                   <RunStatus status={r.status} />
-                  <span className="font-medium">{RUN_STATUS_LABEL[r.status] ?? r.status}</span>
+                  <span className="run-status">{RUN_STATUS_LABEL[r.status] ?? r.status}</span>
                   <span className="tnum">{new Date(r.startedAt).toLocaleString()}</span>
-                  <span className="text-faint">· {r.trigger}</span>
-                  {r.error && <span className="text-danger">· {r.error}</span>}
-                </div>
+                  <span className="quiet">· {r.trigger}</span>
+                  {r.error && <span className="run-error">· {r.error}</span>}
+                </li>
               ))
             )}
-          </div>
+          </ul>
         )}
       </div>
     </Card>
@@ -230,20 +219,20 @@ function SyncCard({ sync, onChange }: { sync: Sync; onChange: () => void }) {
 function OutcomeView({ outcome }: { outcome: RunOutcome }) {
   if (outcome.status === 'error') {
     return (
-      <p role="alert" className="mt-3 rounded-lg bg-danger/10 px-3 py-2 text-sm text-danger">
-        {outcome.error ?? 'Run failed'}
-      </p>
+      <Notice tone="down" role="alert">
+        <p>{outcome.error ?? 'Run failed'}</p>
+      </Notice>
     );
   }
   const preview = outcome.reports[0]?.preview;
   return (
-    <div role="status" aria-live="polite" className="mt-3 space-y-2 rounded-lg bg-elevated/60 px-3 py-2.5">
+    <div role="status" aria-live="polite" className="outcome">
       {outcome.reports.map((rep, i) => (
         <div key={i}>
-          <p className="text-xs font-medium text-muted">
+          <p className="outcome-route">
             {PROVIDER_LABEL[rep.source]} → {PROVIDER_LABEL[rep.target]}
           </p>
-          <div className="mt-1 flex flex-wrap gap-1.5">
+          <div className="tag-row">
             {rep.results.map((res) => (
               <Pill key={res.dataType} tone={res.added > 0 ? 'success' : 'neutral'}>
                 {res.dataType}: {preview ? `${res.planned} to apply` : `+${res.added}`}
@@ -277,27 +266,23 @@ function SkippedItems({ result }: { result: DataTypeReport }) {
   if (groups.length === 0) return null;
 
   return (
-    <div className="mt-1.5">
-      <button
-        onClick={() => setOpen(!open)}
-        aria-expanded={open}
-        className="inline-flex min-h-[24px] items-center rounded px-1 text-xs text-muted transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
-      >
+    <div className="skipped">
+      <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="text-btn">
         {open ? 'Hide' : 'Show'} what {result.dataType} skipped
       </button>
       {open && (
-        <div className="mt-1 space-y-2">
+        <div className="stack-tight">
           {groups.map((g) => (
             <div key={g.label}>
-              <p className="text-xs text-faint">
+              <p className="quiet">
                 {g.total} with {g.label}
                 {g.total > g.items.length && ` (first ${g.items.length} shown)`}
               </p>
-              <ul className="mt-0.5 space-y-0.5">
+              <ul className="skipped-list">
                 {g.items.map((item, i) => (
-                  <li key={i} className="text-xs text-muted">
+                  <li key={i}>
                     {describeItem(item)}
-                    <span className="text-faint">
+                    <span className="quiet">
                       {' · '}
                       {item.ids.length > 0 ? `ids: ${item.ids.join(', ')}` : 'no ids at all'}
                     </span>
@@ -352,10 +337,10 @@ const RUN_STATUS_LABEL: Record<string, string> = {
 };
 
 function RunStatus({ status }: { status: string }) {
-  const tone = status === 'success' ? 'bg-success' : status === 'error' ? 'bg-danger' : 'bg-brand';
-  // Decorative: the outcome is spelled out in the text beside it, so colour is
+  const tone = status === 'success' ? 'up' : status === 'error' ? 'down' : 'warn';
+  // Decorative: the outcome is spelled out in the text beside it, so color is
   // never the only thing carrying it.
-  return <span className={`h-1.5 w-1.5 rounded-full ${tone}`} aria-hidden />;
+  return <span className={`run-dot ${tone}`} aria-hidden />;
 }
 
 function CreateSyncModal({
@@ -439,7 +424,7 @@ function CreateSyncModal({
 
   return (
     <Modal title="New sync" onClose={onClose}>
-      <form onSubmit={submit} className="space-y-4">
+      <form onSubmit={submit} className="stack">
         <Field label="Name" hint="Optional.">
           <Input
             value={name}
@@ -447,7 +432,7 @@ function CreateSyncModal({
             placeholder="Trakt → PublicMetaDB"
           />
         </Field>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="field-pair">
           <Field label="From">
             <Select
               value={source}
@@ -472,23 +457,14 @@ function CreateSyncModal({
         </div>
         <Field
           label="Data"
+          group
           hint={sourceOnly ? `${PROVIDER_LABEL[source]} only supplies watch history.` : undefined}
         >
-          <div className="flex flex-wrap gap-2">
+          <div className="chips form-chips">
             {DATA_TYPES.filter((d) => !sourceOnly || d.id === 'history').map((d) => (
-              <button
-                key={d.id}
-                type="button"
-                aria-pressed={types.includes(d.id)}
-                onClick={() => toggleType(d.id)}
-                className={`rounded-lg border px-3 py-1.5 text-sm transition-colors ${
-                  types.includes(d.id)
-                    ? 'border-brand bg-brand/15 text-ink'
-                    : 'border-border text-muted hover:text-ink'
-                }`}
-              >
+              <ToggleChip key={d.id} pressed={types.includes(d.id)} onClick={() => toggleType(d.id)}>
                 {d.label}
-              </button>
+              </ToggleChip>
             ))}
           </div>
         </Field>
@@ -512,36 +488,30 @@ function CreateSyncModal({
         {canPropagateRemovals && (
           <Field
             label="Watchlist removals"
+            group
             hint="Off, an item taken off one watchlist stays on the other. On, Simkl also drops it from your history and clears its rating, because Simkl has no list-only removal."
           >
-            <label className="flex items-center gap-2 text-sm text-muted">
-              <input
-                type="checkbox"
-                checked={propagateRemovals}
-                onChange={(e) => setPropagateRemovals(e.target.checked)}
-                className="h-4 w-4 rounded border-border accent-brand"
-              />
-              Remove items from the target when the source drops them
-            </label>
+            <div className="panel">
+              <Check checked={propagateRemovals} onChange={setPropagateRemovals}>
+                Remove items from the target when the source drops them
+              </Check>
+            </div>
           </Field>
         )}
         {canPropagateHistoryRemovals && (
           <Field
             label="History removals"
+            group
             hint="Off, a title deleted on the source stays watched on the target. On, whole titles the source removed are also removed from the target. Per-episode un-watching is not propagated."
           >
-            <label className="flex items-center gap-2 text-sm text-muted">
-              <input
-                type="checkbox"
-                checked={propagateHistoryRemovals}
-                onChange={(e) => setPropagateHistoryRemovals(e.target.checked)}
-                className="h-4 w-4 rounded border-border accent-brand"
-              />
-              Remove watched titles from the target when the source removes them
-            </label>
+            <div className="panel">
+              <Check checked={propagateHistoryRemovals} onChange={setPropagateHistoryRemovals}>
+                Remove watched titles from the target when the source removes them
+              </Check>
+            </div>
           </Field>
         )}
-        <div className="grid grid-cols-2 gap-3">
+        <div className="field-pair">
           <Field label="Direction">
             <Select
               value={direction}
@@ -563,8 +533,12 @@ function CreateSyncModal({
             />
           </Field>
         </div>
-        <Field label="Include" hint="Everything is included by default. Switch anything off to narrow the sync.">
-          <div className="flex flex-wrap items-center gap-2">
+        <Field
+          label="Include"
+          group
+          hint="Everything is included by default. Switch anything off to narrow the sync."
+        >
+          <div className="chips form-chips">
             <ToggleChip pressed={syncMovies} onClick={() => setSyncMovies((v) => !v)}>
               Movies
             </ToggleChip>
@@ -577,10 +551,16 @@ function CreateSyncModal({
           </div>
         </Field>
         {!syncMovies && !syncShows && (
-          <p role="alert" className="text-sm text-danger">Turning off both movies and shows syncs nothing.</p>
+          <Notice tone="down" role="alert">
+            <p>Turning off both movies and shows syncs nothing.</p>
+          </Notice>
         )}
-        {error && <p role="alert" className="text-sm text-danger">{error}</p>}
-        <div className="flex justify-end gap-2">
+        {error && (
+          <Notice tone="down" role="alert">
+            <p>{error}</p>
+          </Notice>
+        )}
+        <div className="btn-row end">
           <Button type="button" variant="ghost" onClick={onClose}>
             Cancel
           </Button>
@@ -619,11 +599,6 @@ function ToggleChip({
       type="button"
       aria-pressed={pressed}
       onClick={onClick}
-      className={`rounded-lg border px-3 py-1.5 text-sm transition-colors ${
-        pressed
-          ? 'border-brand bg-brand/15 text-ink'
-          : 'border-border text-muted hover:text-ink'
-      }`}
     >
       {children}
     </button>

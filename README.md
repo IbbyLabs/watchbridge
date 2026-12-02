@@ -93,7 +93,8 @@ from `CF-Connecting-IP`, not the Cloudflare edge.
 
 - `packages/core` — config, crypto, real-IP resolution, and (soon) the sync engine and providers
 - `packages/server` — Fastify API, auth, email, scheduling
-- `packages/web` — React SPA served by the server in production
+- `packages/web`: React SPA served by the server in production, styled with the IbbyLabs kit 1.2.0
+  (vendored byte-for-byte in `packages/web/src/kit` and `src/fonts`, with app styles in `src/app.css`)
 
 ## Images
 

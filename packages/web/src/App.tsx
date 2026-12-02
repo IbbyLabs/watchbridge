@@ -36,8 +36,9 @@ function RouteAnnouncer() {
 
 function FullPageSpinner() {
   return (
-    <div className="grid min-h-dvh place-items-center text-muted">
+    <div className="page-loading" role="status">
       <Spinner />
+      <span className="sr">Loading</span>
     </div>
   );
 }
