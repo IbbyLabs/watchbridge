@@ -12,7 +12,10 @@ export interface RenderedEmail {
 
 // Dark email palette. Every surface sets an explicit color plus a bgcolor
 // attribute, so clients that ignore CSS backgrounds (Outlook) still render dark.
-const BRAND = '#5e6ad2';
+const BRAND = '#4ade80';
+// Button text on BRAND; white falls short of 4.5:1 on this accent.
+const ON_BRAND = '#052e16';
+const LINK = '#86efac';
 const INK = '#e7e7ea';
 const MUTED = '#a1a1aa';
 const FAINT = '#71717a';
@@ -36,7 +39,7 @@ function layout(parts: LayoutParts): string {
     ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:8px 0 4px">
          <tr><td bgcolor="${BRAND}" style="border-radius:8px;background:${BRAND}">
            <a href="${cta.url}" target="_blank"
-              style="display:inline-block;padding:12px 22px;font-family:${FONT};font-size:15px;font-weight:600;color:#ffffff;text-decoration:none;border-radius:8px">
+              style="display:inline-block;padding:12px 22px;font-family:${FONT};font-size:15px;font-weight:600;color:${ON_BRAND};text-decoration:none;border-radius:8px">
              ${cta.label}
            </a>
          </td></tr>
@@ -45,7 +48,7 @@ function layout(parts: LayoutParts): string {
   const fallbackLink = cta
     ? `<p style="margin:20px 0 0;font-size:12px;line-height:1.6;color:${FAINT};word-break:break-all">
          Or paste this link into your browser:<br>
-         <a href="${cta.url}" style="color:#8891e6;text-decoration:underline">${cta.url}</a>
+         <a href="${cta.url}" style="color:${LINK};text-decoration:underline">${cta.url}</a>
        </p>`
     : '';
 
