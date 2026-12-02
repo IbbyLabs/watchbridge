@@ -54,7 +54,7 @@
 
 /* Forms */
 .field + .field { margin-top: 0; }
-.field-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }
+.field-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); align-items: start; }
 .field-error { color: var(--down-text); }
 .input[aria-invalid="true"], .select.boxed:has(select[aria-invalid="true"]) { border-color: color-mix(in oklab, var(--down) 55%, transparent); }
 .form-aside { display: flex; justify-content: flex-end; }
