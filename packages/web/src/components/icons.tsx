@@ -93,7 +93,7 @@ export const IconSync = (p: SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
-/* Kit glyphs, copied from the IbbyLabs kit 1.2.0 specimen sprite. */
+/* Kit glyphs, copied from the IbbyLabs kit 1.4.0 specimen sprite. */
 const kit = (strokeWidth: number): SVGProps<SVGSVGElement> => ({ ...base, strokeWidth });
 
 export const IconMenu = (p: SVGProps<SVGSVGElement>) => (

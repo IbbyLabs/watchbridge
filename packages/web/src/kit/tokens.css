@@ -1,4 +1,4 @@
-/* IbbyLabs kit 1.2.0: tokens. Every value is lifted from the ibbylabs.dev v3 site. */
+/* IbbyLabs kit 1.4.0: tokens. Every value is lifted from the ibbylabs.dev v3 site. */
 
 /* The light: two colours the hero screen casts on the wall. Registered so they can cross-fade. */
 @property --la { syntax: '<color>'; inherits: true; initial-value: #f0793e; }
@@ -128,6 +128,7 @@
 [data-project="watchbridge"] { --accent: #4ade80; --la: #4ade80; --lb: #22a5f0; }
 [data-project="relay"] { --accent: #fe2c55; --la: #fe2c55; --lb: #25f4ee; }
 [data-project="uptime"] { --accent: #7c8cff; --la: #7c8cff; --lb: #5bd69a; }
+[data-project="subtranslate"] { --accent: #ffd23f; --la: #ffd23f; --lb: #38bdf8; }
 
 @media (prefers-contrast: more) {
   :root { --ink-2: #dcd9d3; --ink-3: #c2bfb9; --hair: rgba(243,241,236,.3); --hair-strong: rgba(243,241,236,.45); --tint: rgba(255,255,255,.18); }
