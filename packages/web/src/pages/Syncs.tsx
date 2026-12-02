@@ -131,9 +131,17 @@ function SyncCard({ sync, onChange }: { sync: Sync; onChange: () => void }) {
     onChange();
   };
 
+  const [confirming, setConfirming] = useState(false);
+  const [removing, setRemoving] = useState(false);
   const remove = async () => {
-    await api.del(`/api/syncs/${sync.id}`);
-    onChange();
+    setRemoving(true);
+    try {
+      await api.del(`/api/syncs/${sync.id}`);
+      setConfirming(false);
+      onChange();
+    } finally {
+      setRemoving(false);
+    }
   };
 
   const loadRuns = async () => {
@@ -163,14 +171,37 @@ function SyncCard({ sync, onChange }: { sync: Sync; onChange: () => void }) {
           <Button variant="secondary" loading={busy === 'preview'} onClick={() => act('preview')}>
             Preview
           </Button>
-          <Button loading={busy === 'run'} onClick={() => act('run')}>
+          <Button variant="secondary" loading={busy === 'run'} onClick={() => act('run')}>
             Run Now
           </Button>
-          <Button variant="danger" className="btn-square" onClick={remove} aria-label="Delete sync">
-            <IconTrash />
-          </Button>
         </div>
+        <button
+          type="button"
+          className="icon-btn sync-del"
+          onClick={() => setConfirming(true)}
+          aria-label={`Delete ${sync.name}`}
+          title="Delete sync"
+        >
+          <IconTrash />
+        </button>
       </div>
+      {confirming && (
+        <Modal title={`Delete ${sync.name}?`} onClose={() => setConfirming(false)}>
+          <div className="stack">
+            <p>
+              This deletes the sync and its run history. Nothing is removed from your connected accounts.
+            </p>
+            <div className="btn-row end">
+              <Button type="button" variant="ghost" onClick={() => setConfirming(false)}>
+                Cancel
+              </Button>
+              <Button type="button" variant="danger" loading={removing} onClick={() => void remove()}>
+                <IconTrash /> Delete Sync
+              </Button>
+            </div>
+          </div>
+        </Modal>
+      )}
       <div className="tag-row">
         {sync.dataTypes.map((d) => (
           <Pill key={d} tone="brand">
