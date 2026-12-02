@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
-import { and, desc, eq } from 'drizzle-orm';
+import { and, asc, desc, eq } from 'drizzle-orm';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { isSourceOnly, type AppConfig, type ProviderId } from '@watchbridge/core';
 import { requireAuth } from '../plugins/auth.js';
@@ -167,7 +167,11 @@ export function syncRoutes(
   };
 
   app.get('/api/syncs', auth, async (request, reply) => {
-    const rows = await db.orm.select().from(syncs).where(eq(syncs.userId, request.user!.id));
+    const rows = await db.orm
+      .select()
+      .from(syncs)
+      .where(eq(syncs.userId, request.user!.id))
+      .orderBy(asc(syncs.createdAt), asc(syncs.id));
     const now = Date.now();
     return reply.send(rows.map((row) => toPublic(row, now)));
   });
@@ -319,7 +323,7 @@ export function syncRoutes(
       .select()
       .from(syncRuns)
       .where(eq(syncRuns.syncId, sync.id))
-      .orderBy(desc(syncRuns.startedAt))
+      .orderBy(desc(syncRuns.startedAt), desc(syncRuns.id))
       .limit(50);
     return reply.send(rows);
   });

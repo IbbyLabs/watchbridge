@@ -332,3 +332,23 @@ describe('stalled indicator', () => {
     expect(list.find((x) => x.id === s.id)!.stalled).toBe(false);
   });
 });
+
+describe('sync list order', () => {
+  it('keeps creation order after a sync is updated', async () => {
+    const ids: string[] = [];
+    for (const name of ['Order A', 'Order B', 'Order C']) {
+      const res = await authed({ method: 'POST', url: '/api/syncs', payload: { name, source: 'trakt', target: 'pmdb', dataTypes: ['history'] } });
+      ids.push(res.json().id);
+    }
+    const order = async () =>
+      ((await authed({ method: 'GET', url: '/api/syncs' })).json() as Array<{ id: string }>)
+        .map((s) => s.id)
+        .filter((id) => ids.includes(id));
+
+    expect(await order()).toEqual(ids);
+    await authed({ method: 'PATCH', url: `/api/syncs/${ids[0]}`, payload: { enabled: false } });
+    await authed({ method: 'PATCH', url: `/api/syncs/${ids[1]}`, payload: { name: 'Order B renamed' } });
+    await authed({ method: 'PATCH', url: `/api/syncs/${ids[0]}`, payload: { enabled: true } });
+    expect(await order()).toEqual(ids);
+  });
+});

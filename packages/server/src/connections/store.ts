@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { and, eq, inArray, or } from 'drizzle-orm';
+import { and, asc, eq, inArray, or } from 'drizzle-orm';
 import type { SecretBox } from '@watchbridge/core';
 import type { ProviderId } from '@watchbridge/core';
 import type { Db } from '../db/client.js';
@@ -66,7 +66,11 @@ export class ConnectionStore {
   ) {}
 
   async list(userId: string): Promise<PublicConnection[]> {
-    const rows = await this.db.orm.select().from(connections).where(eq(connections.userId, userId));
+    const rows = await this.db.orm
+      .select()
+      .from(connections)
+      .where(eq(connections.userId, userId))
+      .orderBy(asc(connections.createdAt), asc(connections.id));
     return rows.map(toPublic);
   }
 

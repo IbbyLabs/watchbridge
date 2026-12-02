@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { desc, eq } from 'drizzle-orm';
+import { asc, desc, eq } from 'drizzle-orm';
 import type { FastifyInstance } from 'fastify';
 import { createLogger, type AppConfig } from '@watchbridge/core';
 import { AuthError, type AuthService } from '../auth/service.js';
@@ -44,15 +44,27 @@ export function accountRoutes(
     const userId = request.user!.id;
 
     const [conns, syncRows, runRows, deliveryRows] = await Promise.all([
-      db.orm.select().from(connections).where(eq(connections.userId, userId)),
-      db.orm.select().from(syncs).where(eq(syncs.userId, userId)),
+      db.orm
+        .select()
+        .from(connections)
+        .where(eq(connections.userId, userId))
+        .orderBy(asc(connections.createdAt), asc(connections.id)),
+      db.orm
+        .select()
+        .from(syncs)
+        .where(eq(syncs.userId, userId))
+        .orderBy(asc(syncs.createdAt), asc(syncs.id)),
       db.orm
         .select()
         .from(syncRuns)
         .where(eq(syncRuns.userId, userId))
-        .orderBy(desc(syncRuns.startedAt))
+        .orderBy(desc(syncRuns.startedAt), desc(syncRuns.id))
         .limit(MAX_RUNS),
-      db.orm.select().from(deliveries).where(eq(deliveries.userId, userId)),
+      db.orm
+        .select()
+        .from(deliveries)
+        .where(eq(deliveries.userId, userId))
+        .orderBy(asc(deliveries.createdAt), asc(deliveries.id)),
     ]);
 
     const document = {
