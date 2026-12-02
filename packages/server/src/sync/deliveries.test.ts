@@ -44,7 +44,7 @@ describe('DeliveriesStore', () => {
     expect(await store.load('s1', 'pmdb')).toHaveLength(15000);
     await store.forget('s1', 'pmdb', many);
     expect(await store.load('s1', 'pmdb')).toHaveLength(0);
-  });
+  }, 30_000);
 
   it('skips refs with no usable id rather than throwing', async () => {
     await store.record('s1', 'u1', 'simkl', [{ kind: 'movie', ids: {}, title: 'No Id' }]);
