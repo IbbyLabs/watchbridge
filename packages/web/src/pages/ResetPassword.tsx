@@ -16,14 +16,14 @@ export function ResetPassword() {
 
   if (!token) {
     return (
-      <AuthShell title="Reset password" subtitle="This link is missing its token.">
+      <AuthShell title="Reset Password" subtitle="This link is missing its token.">
         <div className="stack">
           <Notice tone="down" role="alert">
             <p>Open the link from your reset email, or request a new one.</p>
           </Notice>
           <p className="auth-alt">
             <Link to="/forgot-password" className="text-link">
-              Request a new link
+              Request a New Link
             </Link>
           </p>
         </div>
@@ -50,7 +50,7 @@ export function ResetPassword() {
   };
 
   return (
-    <AuthShell title="Set a new password" subtitle="Choose a new password for your account.">
+    <AuthShell title="Set a New Password" subtitle="Choose a new password for your account.">
       <form onSubmit={submit} className="stack">
         <Field label="New password" hint="At least 8 characters.">
           <Input
@@ -73,7 +73,7 @@ export function ResetPassword() {
           />
         </Field>
         <Button type="submit" loading={loading} className="btn-block">
-          Update password
+          Update Password
         </Button>
       </form>
     </AuthShell>

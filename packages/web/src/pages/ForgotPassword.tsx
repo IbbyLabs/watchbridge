@@ -22,7 +22,7 @@ export function ForgotPassword() {
   };
 
   return (
-    <AuthShell title="Reset password" subtitle="We'll email you a link to set a new one.">
+    <AuthShell title="Reset Password" subtitle="We'll email you a link to set a new one.">
       {sent ? (
         <div className="stack">
           <Notice tone="up" role="status">
@@ -33,7 +33,7 @@ export function ForgotPassword() {
           </Notice>
           <p className="auth-alt">
             <Link to="/login" className="text-link">
-              Back to sign in
+              Back to Sign In
             </Link>
           </p>
         </div>
@@ -50,7 +50,7 @@ export function ForgotPassword() {
               />
             </Field>
             <Button type="submit" loading={loading} className="btn-block">
-              Send reset link
+              Send Reset Link
             </Button>
           </form>
           <p className="auth-alt">

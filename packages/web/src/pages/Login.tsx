@@ -56,7 +56,7 @@ export function Login() {
   };
 
   return (
-    <AuthShell title="Sign in" subtitle="Welcome back to Watchbridge.">
+    <AuthShell title="Sign In" subtitle="Welcome back to Watchbridge.">
       <div className="stack">
         {verified === '1' && (
           <Notice tone="up" role="status">
@@ -82,11 +82,11 @@ export function Login() {
           </Field>
           <div className="form-aside">
             <Link to="/forgot-password" className="text-link">
-              Forgot password?
+              Forgot Password?
             </Link>
           </div>
           <Button type="submit" loading={loading} className="btn-block">
-            Sign in
+            Sign In
           </Button>
         </form>
         {unverified && (
@@ -96,7 +96,7 @@ export function Login() {
             actions={
               resent ? undefined : (
                 <button type="button" onClick={resend} disabled={resending}>
-                  {resending ? 'Sending…' : 'Resend it'}
+                  {resending ? 'Sending…' : 'Resend It'}
                 </button>
               )
             }

@@ -43,13 +43,13 @@ export function Register() {
 
   if (done) {
     return (
-      <AuthShell title="Check your email" subtitle={`We sent a verification link to ${email}.`}>
+      <AuthShell title="Check Your Email" subtitle={`We sent a verification link to ${email}.`}>
         <div className="stack">
           <Notice tone="up">
             <p>Click the link in that email to activate your account, then sign in.</p>
           </Notice>
           <Button variant="secondary" onClick={resend} loading={resending} className="btn-block">
-            Resend verification email
+            Resend Verification Email
           </Button>
           {resent && (
             <p role="status" className="status-line up">
@@ -58,7 +58,7 @@ export function Register() {
           )}
           <p className="auth-alt">
             <Link to="/login" className="text-link">
-              Back to sign in
+              Back to Sign In
             </Link>
           </p>
         </div>
@@ -67,7 +67,7 @@ export function Register() {
   }
 
   return (
-    <AuthShell title="Create account" subtitle="Sync your watch history in a few clicks.">
+    <AuthShell title="Create Account" subtitle="Sync your watch history in a few clicks.">
       <div className="stack">
         <form onSubmit={submit} className="stack">
           <Field label="Email">
@@ -80,7 +80,7 @@ export function Register() {
             <Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" minLength={8} required />
           </Field>
           <Button type="submit" loading={loading} className="btn-block">
-            Create account
+            Create Account
           </Button>
         </form>
         <p className="auth-alt">

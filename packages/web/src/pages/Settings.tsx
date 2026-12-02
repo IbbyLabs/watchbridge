@@ -60,7 +60,7 @@ export function Settings() {
 
       <div>
         <Button variant="secondary" onClick={logout}>
-          <IconLogout /> Sign out
+          <IconLogout /> Sign Out
         </Button>
       </div>
     </div>
@@ -93,7 +93,7 @@ function ExportData() {
   return (
     <section className="panel" aria-labelledby="data-h">
       <div className="panel-head">
-        <h2 id="data-h">Your data</h2>
+        <h2 id="data-h">Your Data</h2>
       </div>
       <div className="panel-body">
         <div className="stack">
@@ -109,7 +109,7 @@ function ExportData() {
           )}
           <div>
             <Button variant="secondary" loading={busy} onClick={download}>
-              Download my data
+              Download My Data
             </Button>
           </div>
         </div>
@@ -151,7 +151,7 @@ function ChangePassword() {
   return (
     <section className="panel" aria-labelledby="password-h">
       <div className="panel-head">
-        <h2 id="password-h">Change password</h2>
+        <h2 id="password-h">Change Password</h2>
       </div>
       <div className="panel-body">
         <form onSubmit={submit} className="stack">
@@ -191,7 +191,7 @@ function ChangePassword() {
           )}
           <div>
             <Button type="submit" loading={loading}>
-              Update password
+              Update Password
             </Button>
           </div>
         </form>
@@ -227,7 +227,7 @@ function ChangeEmail() {
   return (
     <section className="panel" aria-labelledby="email-h">
       <div className="panel-head">
-        <h2 id="email-h">Change email</h2>
+        <h2 id="email-h">Change Email</h2>
       </div>
       <div className="panel-body">
         <form onSubmit={submit} className="stack">
@@ -260,7 +260,7 @@ function ChangeEmail() {
           )}
           <div>
             <Button type="submit" loading={loading}>
-              Change email
+              Change Email
             </Button>
           </div>
         </form>
@@ -298,7 +298,7 @@ function DeleteAccount() {
   return (
     <section className="panel danger-zone" aria-labelledby="delete-h">
       <div className="panel-head">
-        <h2 id="delete-h">Delete account</h2>
+        <h2 id="delete-h">Delete Account</h2>
       </div>
       <div className="panel-body">
         <form onSubmit={submit} className="stack">
@@ -324,7 +324,7 @@ function DeleteAccount() {
           </Field>
           <div>
             <Button type="submit" variant="danger" loading={loading}>
-              <IconTrash /> Delete my account
+              <IconTrash /> Delete My Account
             </Button>
           </div>
         </form>

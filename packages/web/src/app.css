@@ -167,3 +167,10 @@
 @media (prefers-reduced-motion: reduce) {
   .spinner { animation-duration: 2.4s; }
 }
+
+/* On/off switch: the kit's segmented control in a quiet well; On takes the ink fill. */
+.seg.onoff { flex: none; width: auto; background: var(--fill-quiet); border: 1px solid var(--line-soft); border-radius: calc(var(--r-control) + 3px); padding: 3px; }
+.seg.onoff button { flex: none; min-width: 52px; min-height: 44px; padding: 0 var(--s3); }
+.seg.onoff button[aria-pressed="true"]:last-child { background: var(--ink); color: var(--on-ink); box-shadow: none; }
+@media (max-width: 760px) { .seg.onoff { width: auto; } .seg.onoff button { flex: none; } }
+

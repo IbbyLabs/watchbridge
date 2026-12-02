@@ -12,10 +12,10 @@ import { Syncs } from './pages/Syncs.tsx';
 import { Settings } from './pages/Settings.tsx';
 
 const PAGE_TITLE: Record<string, string> = {
-  '/login': 'Sign in',
-  '/register': 'Create an account',
-  '/forgot-password': 'Reset your password',
-  '/reset-password': 'Choose a new password',
+  '/login': 'Sign In',
+  '/register': 'Create an Account',
+  '/forgot-password': 'Reset Your Password',
+  '/reset-password': 'Choose a New Password',
   '/syncs': 'Syncs',
   '/connections': 'Connections',
   '/settings': 'Settings',

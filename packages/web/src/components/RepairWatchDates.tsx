@@ -116,7 +116,7 @@ export function RepairWatchDates() {
   return (
     <section className="panel" aria-labelledby="watch-dates-h">
       <div className="panel-head">
-        <h2 id="watch-dates-h">Watch dates</h2>
+        <h2 id="watch-dates-h">Watch Dates</h2>
       </div>
       <div className="panel-body stack">
         <p className="muted">
@@ -170,15 +170,15 @@ export function RepairWatchDates() {
 
         <div className="btn-row">
           <Button variant="secondary" loading={busy} onClick={check}>
-            Check my history
+            Check My History
           </Button>
           {/* A restore needs no ledger, so it stays available when nothing is
               identifiable — it is the one useful action such a person has. */}
           {(toRestore > 0 || (toFix > 0 && !anyUnidentifiable)) && (
             <Button loading={busy} onClick={run}>
               {toRestore > 0 && toFix === 0
-                ? `Restore ${toRestore} ${toRestore === 1 ? 'item' : 'items'}`
-                : `Correct ${toFix} ${toFix === 1 ? 'date' : 'dates'}`}
+                ? `Restore ${toRestore} ${toRestore === 1 ? 'Item' : 'Items'}`
+                : `Correct ${toFix} ${toFix === 1 ? 'Date' : 'Dates'}`}
             </Button>
           )}
         </div>

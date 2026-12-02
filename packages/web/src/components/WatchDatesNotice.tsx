@@ -54,9 +54,9 @@ export function WatchDatesNotice() {
       tone="info"
       actions={
         <>
-          <Link to="/settings">Check my watch dates</Link>
+          <Link to="/settings">Check My Watch Dates</Link>
           <button type="button" onClick={dismiss}>
-            Not now
+            Not Now
           </button>
         </>
       }

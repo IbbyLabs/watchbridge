@@ -151,7 +151,7 @@ export function Connections() {
                       Connect
                     </Button>
                     <button type="button" onClick={() => setLinking(provider)} className="text-btn">
-                      Use a code instead
+                      Use a Code Instead
                     </button>
                   </div>
                 ) : (

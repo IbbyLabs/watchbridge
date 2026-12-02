@@ -38,8 +38,8 @@ import {
 const PROVIDERS: ProviderId[] = ['trakt', 'simkl', 'pmdb', 'mdblist', 'stremio'];
 const TARGETS = PROVIDERS.filter((p) => !SOURCE_ONLY.includes(p));
 const DATA_TYPES: { id: DataType; label: string }[] = [
-  { id: 'history', label: 'Watch history' },
-  { id: 'progress', label: 'Playback progress' },
+  { id: 'history', label: 'Watch History' },
+  { id: 'progress', label: 'Playback Progress' },
   { id: 'ratings', label: 'Ratings' },
   { id: 'watchlist', label: 'Watchlist' },
 ];
@@ -71,7 +71,7 @@ export function Syncs() {
           <p>Move watch data between your connected accounts.</p>
         </div>
         <Button onClick={() => setCreating(true)}>
-          <IconPlus /> New sync
+          <IconPlus /> New Sync
         </Button>
       </header>
 
@@ -80,7 +80,7 @@ export function Syncs() {
       {loading ? (
         <Skeleton rows={3} label="Loading syncs" />
       ) : syncs.length === 0 ? (
-        <EmptyState title="No syncs yet">
+        <EmptyState title="No Syncs Yet">
           Create a sync to keep history and progress in step between Trakt, Simkl and PublicMetaDB.
         </EmptyState>
       ) : (
@@ -152,14 +152,19 @@ function SyncCard({ sync, onChange }: { sync: Sync; onChange: () => void }) {
           </span>
         </div>
         <div className="sync-acts">
-          <Button variant="ghost" onClick={toggle}>
-            {sync.enabled ? 'Enabled' : 'Paused'}
-          </Button>
+          <div className="seg onoff" role="group" aria-label={`Run ${sync.name} on schedule`}>
+            <button type="button" aria-pressed={!sync.enabled} onClick={() => sync.enabled && void toggle()}>
+              Off
+            </button>
+            <button type="button" aria-pressed={sync.enabled} onClick={() => !sync.enabled && void toggle()}>
+              On
+            </button>
+          </div>
           <Button variant="secondary" loading={busy === 'preview'} onClick={() => act('preview')}>
             Preview
           </Button>
           <Button loading={busy === 'run'} onClick={() => act('run')}>
-            Run now
+            Run Now
           </Button>
           <Button variant="danger" className="btn-square" onClick={remove} aria-label="Delete sync">
             <IconTrash />
@@ -192,7 +197,7 @@ function SyncCard({ sync, onChange }: { sync: Sync; onChange: () => void }) {
 
       <div className="sync-runs">
         <button type="button" onClick={loadRuns} className="text-btn">
-          {runs ? 'Hide run history' : 'Run history'}
+          {runs ? 'Hide Run History' : 'Run History'}
         </button>
         {runs && (
           <ul className="run-list">
@@ -268,7 +273,7 @@ function SkippedItems({ result }: { result: DataTypeReport }) {
   return (
     <div className="skipped">
       <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="text-btn">
-        {open ? 'Hide' : 'Show'} what {result.dataType} skipped
+        {open ? 'Hide' : 'Show'} What {result.dataType[0]!.toUpperCase() + result.dataType.slice(1)} Skipped
       </button>
       {open && (
         <div className="stack-tight">
@@ -423,7 +428,7 @@ function CreateSyncModal({
   );
 
   return (
-    <Modal title="New sync" onClose={onClose}>
+    <Modal title="New Sync" onClose={onClose}>
       <form onSubmit={submit} className="stack">
         <Field label="Name" hint="Optional.">
           <Input
@@ -565,7 +570,7 @@ function CreateSyncModal({
             Cancel
           </Button>
           <Button type="submit" loading={loading}>
-            Create sync
+            Create Sync
           </Button>
         </div>
       </form>
