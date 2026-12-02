@@ -1,4 +1,4 @@
-/* IbbyLabs kit 1.4.1: tokens. Every value is lifted from the ibbylabs.dev v3 site. */
+/* IbbyLabs kit 1.4.2: tokens. Every value is lifted from the ibbylabs.dev v3 site. */
 
 /* The light: two colours the hero screen casts on the wall. Registered so they can cross-fade. */
 @property --la { syntax: '<color>'; inherits: true; initial-value: #f0793e; }

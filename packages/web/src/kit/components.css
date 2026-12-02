@@ -1,4 +1,4 @@
-/* IbbyLabs kit 1.4.1: components. Needs tokens.css (and fonts.css) loaded first. */
+/* IbbyLabs kit 1.4.2: components. Needs tokens.css (and fonts.css) loaded first. */
 
 /* Base */
 :root { color-scheme: dark; }
@@ -71,19 +71,26 @@ nav.bar {
 /* Buttons: ink is the one primary, tint is everything else. */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--s2);
-  min-height: 44px; padding: 0 var(--s5); border-radius: var(--r-control);
-  font: 600 var(--t-subhead)/1 var(--text); letter-spacing: .005em; text-decoration: none; white-space: nowrap;
+  min-height: 44px; min-width: 0; max-width: 100%; padding: 6px var(--s5); border-radius: var(--r-control);
+  font: 600 var(--t-subhead)/1.25 var(--text); letter-spacing: .005em; text-decoration: none;
+  white-space: normal; overflow-wrap: anywhere; text-align: center;
   border: 0; cursor: pointer;
   transition: transform var(--dur-spring) var(--spring), background-color var(--dur-fade), color var(--dur-fade);
   touch-action: manipulation; -webkit-tap-highlight-color: transparent;
 }
+/* A button that must stay on one line ends its label in an ellipsis. Wrap the label in a span. */
+.btn.btn-one-line { white-space: nowrap; }
+/* Nav bar buttons keep one line and their width; the nav leaves them room. */
+nav .btn { flex: none; white-space: nowrap; }
+.btn.btn-one-line > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.btn svg { flex: none; }
 .btn:active { transform: scale(.96); transition-duration: var(--dur-press), var(--dur-fade), var(--dur-fade); transition-timing-function: var(--ease-out); }
 .btn svg { width: 18px; height: 18px; flex: none; }
 .btn-ink { background: var(--ink); color: var(--on-ink); }
 .btn-ink:hover { background: #fff; }
 .btn-tint { background: var(--tint); color: var(--ink); }
 .btn-tint:hover { background: var(--tint-hover); }
-.btn-lg { min-height: 50px; padding: 0 var(--s6); font-size: var(--t-callout); border-radius: var(--r-button-lg); }
+.btn-lg { min-height: 50px; padding: 6px var(--s6); font-size: var(--t-callout); border-radius: var(--r-button-lg); }
 nav .btn { margin-left: var(--s1); }
 
 /* Glass control: a segmented row of 44px buttons with a clear lens on the selected one. */
@@ -125,7 +132,7 @@ nav .btn { margin-left: var(--s1); }
 .facts .stars { display: inline-flex; align-items: center; gap: 5px; color: var(--ink-2); }
 .facts .stars svg { width: 14px; height: 14px; color: var(--gold); }
 .acts { display: flex; flex-wrap: wrap; gap: var(--s2); max-width: 100%; margin-left: auto; }
-.acts a, .acts button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 var(--s4); border-radius: var(--r-control); color: var(--ink); background: var(--tint); text-decoration: none; font-weight: 600; font-size: var(--t-subhead); letter-spacing: .005em; transition: background-color var(--dur-fade), transform var(--dur-spring) var(--spring); -webkit-tap-highlight-color: transparent; }
+.acts a, .acts button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; min-width: 0; max-width: 100%; padding: 6px var(--s4); overflow-wrap: anywhere; line-height: 1.25; border-radius: var(--r-control); color: var(--ink); background: var(--tint); text-decoration: none; font-weight: 600; font-size: var(--t-subhead); letter-spacing: .005em; transition: background-color var(--dur-fade), transform var(--dur-spring) var(--spring); -webkit-tap-highlight-color: transparent; }
 .acts button { border: 0; font-family: var(--text); line-height: 1; cursor: pointer; touch-action: manipulation; }
 .acts a:hover, .acts button:hover { background: var(--tint-hover); }
 .acts a:active, .acts button:active { transform: scale(.96); transition-duration: var(--dur-fade), var(--dur-press); }
