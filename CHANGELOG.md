@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.6.0](https://github.com/IbbyLabs/watchbridge/compare/v1.5.0...v1.6.0) (2026-12-02)
+
+
+### Features
+
+* **web:** confirm before deleting, tint Run Now, green logo tile ([bd13784](https://github.com/IbbyLabs/watchbridge/commit/bd1378449b209f5dcd2e7de6b0fc5f101de4fdd4))
+* **web:** restyle the shell and pages on the IbbyLabs kit ([546014f](https://github.com/IbbyLabs/watchbridge/commit/546014f66da77286fc3612e13bea7ca18ddfd609))
+
+
+### Bug Fixes
+
+* **server:** list syncs and connections in creation order ([36e8716](https://github.com/IbbyLabs/watchbridge/commit/36e871677d6f5d930d65c9dfc9c127fbc7a6e3b8))
+* **web:** add an Off and On switch, title-case buttons and headings ([d954d71](https://github.com/IbbyLabs/watchbridge/commit/d954d71031bd5b56a7b26f3135da9b09df1e7a3f))
+* **web:** keep paired fields top-aligned in the sync sheet ([6fef6cd](https://github.com/IbbyLabs/watchbridge/commit/6fef6cdea2ad440633c782f33ad7a8f47ecb5332))
+
 ## [1.5.0](https://github.com/IbbyLabs/watchbridge/compare/v1.4.1...v1.5.0) (2026-10-26)
 
 
