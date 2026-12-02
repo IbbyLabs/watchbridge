@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.7.0](https://github.com/IbbyLabs/watchbridge/compare/v1.6.1...v1.7.0) (2026-12-02)
+
+
+### Features
+
+* **web:** scrub sync runs on a status strip ([599b568](https://github.com/IbbyLabs/watchbridge/commit/599b56862f7407ee6d01e0dc41cc3e92da42a5a4))
+
+
+### Bug Fixes
+
+* **server:** recolor emails to the Watchbridge green ([5154c93](https://github.com/IbbyLabs/watchbridge/commit/5154c9342ef514b8fcc5d9bd412d379a2777131b))
+* **web:** stack the From and To pickers on narrow screens ([f1b6237](https://github.com/IbbyLabs/watchbridge/commit/f1b623733c748019f2aef7a5f19cedd6a3676a82))
+
 ## [1.6.1](https://github.com/IbbyLabs/watchbridge/compare/v1.6.0...v1.6.1) (2026-12-02)
 
 
