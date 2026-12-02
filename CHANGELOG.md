@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.1](https://github.com/IbbyLabs/watchbridge/compare/v1.6.0...v1.6.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* **web:** show skeletons while loading, test every control's name ([b47fa2b](https://github.com/IbbyLabs/watchbridge/commit/b47fa2b8a3a7c31d64752c1979054122e662fa39))
+
 ## [1.6.0](https://github.com/IbbyLabs/watchbridge/compare/v1.5.0...v1.6.0) (2026-12-02)
 
 
