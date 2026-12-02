@@ -1,5 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { StatusStrip } from '../components/StatusStrip.tsx';
 import { WatchDatesNotice } from '../components/WatchDatesNotice.tsx';
+import { runOutcome, runsToItems, type RunItem } from '../lib/runStrip.ts';
+import type { StripBucket, StripLabels } from '../kit/status-strip.js';
 import { api } from '../lib/api.ts';
 import {
   PROVIDER_LABEL,
@@ -109,6 +112,8 @@ function SyncCard({ sync, onChange }: { sync: Sync; onChange: () => void }) {
   const [outcome, setOutcome] = useState<RunOutcome | null>(null);
   const [busy, setBusy] = useState<'preview' | 'run' | null>(null);
   const [runs, setRuns] = useState<SyncRun[] | null>(null);
+  const [selectedRun, setSelectedRun] = useState<SyncRun | null>(null);
+  const runItems = useMemo(() => (runs ? runsToItems(runs) : []), [runs]);
   const now = useNow();
   const nextAt = nextRunAt(sync);
 
@@ -145,6 +150,7 @@ function SyncCard({ sync, onChange }: { sync: Sync; onChange: () => void }) {
   };
 
   const loadRuns = async () => {
+    setSelectedRun(null);
     setRuns(runs ? null : await api.get<SyncRun[]>(`/api/syncs/${sync.id}/runs`));
   };
 
@@ -230,6 +236,18 @@ function SyncCard({ sync, onChange }: { sync: Sync; onChange: () => void }) {
         <button type="button" onClick={loadRuns} className="text-btn">
           {runs ? 'Hide Run History' : 'Run History'}
         </button>
+        {runs && runs.length > 0 && (
+          <>
+            <StatusStrip
+              className="run-strip"
+              items={runItems}
+              label={`Runs of ${sync.name}, oldest left, newest right`}
+              labels={RUN_STRIP_LABELS}
+              onSelect={(bucket: StripBucket<RunItem> | null) => setSelectedRun(bucket ? bucket.worst.run : null)}
+            />
+            {selectedRun && <RunDetails run={selectedRun} />}
+          </>
+        )}
         {runs && (
           <ul className="run-list">
             {runs.length === 0 ? (
@@ -371,6 +389,36 @@ const RUN_STATUS_LABEL: Record<string, string> = {
   partial: 'Partly failed',
   error: 'Failed',
 };
+
+const RUN_STATE_LABEL: Record<string, string> = { UP: 'Succeeded', DEGRADED: 'Partly failed', DOWN: 'Failed', UNKNOWN: 'Unknown' };
+const RUN_TIME = new Intl.DateTimeFormat(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+
+const RUN_STRIP_LABELS: StripLabels<RunItem> = {
+  range: (start) => RUN_TIME.format(start),
+  state: (state) => RUN_STATE_LABEL[state] ?? state,
+  count: (n) => (n === 1 ? '' : `${n} runs, worst shown`),
+  value: () => '',
+  summary: (items) => {
+    const failed = items.filter((item) => item.state !== 'UP').length;
+    return `${items.length} ${items.length === 1 ? 'run' : 'runs'}${failed ? ` · ${failed} with problems` : ''} · drag to pick one`;
+  },
+};
+
+/** One run from the strip: when it ran, what started it, and what it did. */
+function RunDetails({ run }: { run: SyncRun }) {
+  const outcome = runOutcome(run);
+  return (
+    <div className="run-details" aria-live="polite">
+      <p className="run-details-head">
+        <RunStatus status={run.status} />
+        <span className="run-status">{RUN_STATUS_LABEL[run.status] ?? run.status}</span>
+        <span className="tnum">{new Date(run.startedAt).toLocaleString()}</span>
+        <span className="quiet">· {run.trigger}</span>
+      </p>
+      {outcome ? <OutcomeView outcome={outcome} /> : <p className="quiet">No report was kept for this run.</p>}
+    </div>
+  );
+}
 
 function RunStatus({ status }: { status: string }) {
   const tone = status === 'success' ? 'up' : status === 'error' ? 'down' : 'warn';

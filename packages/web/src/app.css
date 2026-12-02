@@ -182,3 +182,8 @@
 .seg.onoff button[aria-pressed="true"]:last-child { background: var(--ink); color: var(--on-ink); box-shadow: none; }
 @media (max-width: 760px) { .seg.onoff { width: auto; } .seg.onoff button { flex: none; } }
 
+
+/* Run strip: one bar per run, drag to pick one. */
+.run-strip { margin: var(--s3) 0 var(--s2); }
+.run-details { margin: 0 0 var(--s3); padding: var(--s3) var(--s4); border-radius: var(--r-panel); background: var(--panel); border: 1px solid var(--hair); min-width: 0; }
+.run-details-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--s2); margin: 0 0 var(--s2); color: var(--ink-2); font-size: var(--t-footnote); }
