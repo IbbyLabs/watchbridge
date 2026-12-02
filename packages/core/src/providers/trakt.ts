@@ -6,7 +6,6 @@ import {
   emptyPushResult,
   positionFromRuntime,
   type ExternalIds,
-  type MediaRef,
   type ProgressEvent,
   type ProviderCapabilities,
   type PushResult,

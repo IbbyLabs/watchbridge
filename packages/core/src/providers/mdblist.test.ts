@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { MdblistClient } from './mdblist.js';
-import type { ProgressEvent, WatchEvent } from './types.js';
+import type { ProgressEvent } from './types.js';
 
 interface Recorded {
   url: string;
