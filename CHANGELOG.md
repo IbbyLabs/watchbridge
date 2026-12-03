@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.1](https://github.com/IbbyLabs/watchbridge/compare/v1.7.0...v1.7.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **web:** keep long labels inside their buttons ([2ee43e5](https://github.com/IbbyLabs/watchbridge/commit/2ee43e50e52249eacee62bbbc63a62707b492e5f))
+
 ## [1.7.0](https://github.com/IbbyLabs/watchbridge/compare/v1.6.1...v1.7.0) (2026-12-02)
 
 
